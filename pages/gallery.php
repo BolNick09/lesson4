@@ -5,15 +5,19 @@
 <p>Select graphics:</p>
 <select name="ext">
 <?php
-$path = './images';
+$path = './images/';
 if ($dir = opendir($path))
 {
     $arr = array();
     while (($file = readdir($dir)) !== false)
     {
+        if($file == '.' || $file == '..') continue;
+        
         $fullname = $path . $file;
-        $pos = strpos($fullname, '.');
-        $ext = substr($fullname, $pos + 1);
+        $pos = strpos($file, '.');
+        if($pos === false) continue; 
+        
+        $ext = substr($file, $pos + 1);
         $ext = strtolower($ext);
         if (!in_array($ext, $arr))
         {
@@ -27,26 +31,25 @@ if ($dir = opendir($path))
 
 </select>
 
-<input type = "submit" value = "Show Picture" class = "btn btn-primary">
+<input type="submit" name="showbtn" value="Show Picture" class="btn btn-primary">
 </form>
 <br>
 <?php
-if (isset($_POST['submit']))
+if (isset($_POST['showbtn'])) 
 {
     $ext = $_POST['ext'];
-    $arr = glob($path . "*.".$ext);
-    echo "<div class = 'panel panel-primary'>";
-    echo "<div class = 'panel-heading'>";
-    echo "<h3 class = 'panel-title'>Gallery content</h3></div>";
+    $arr = glob($path . "*.".$ext); 
+    echo "<div class='panel panel-primary'>";
+    echo "<div class='panel-heading'>";
+    echo "<h3 class='panel-title'>Gallery content</h3></div>";
 
     foreach ($arr as $pic)
     {
-        echo "<a href = '" .$pic . "'target = 'blank'>
-            <img src = '" .$pic . "'height = '100px' border = '0'
-        class = 'imp-polaroid'/>
+        echo "<a href='" .$pic . "' target='_blank'>
+            <img src='" .$pic . "' height='100px' border='0'
+        class='img-polaroid'/>
         </a>";
     }
     echo "</div>";
 }
-
 ?>
