@@ -1,6 +1,12 @@
 <h3>Registration</h3>
 
 <?php
+
+if (isset($_SESSION['login_error'])) 
+    {
+    echo "<div class='alert alert-danger'>" . $_SESSION['login_error'] . "</div>";
+    unset($_SESSION['login_error']);
+}
 if (!isset($_POST['regbtn']))
 {
 ?>

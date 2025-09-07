@@ -1,3 +1,15 @@
+<?php
+
+if (!isset($_SESSION['registered_user'])) 
+{
+    echo "<h3><span style='color:red;'>Access denied. Please login first.</span></h3>";
+    echo '<script>setTimeout(() => { window.location = "index.php?page=1"; }, 2000);</script>';
+    exit();
+}
+?>
+
+
+
 <h3>Upload</h3>
 
 <?php
